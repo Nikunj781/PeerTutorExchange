@@ -1,0 +1,113 @@
+﻿@baseUrl = http://localhost:8080
+
+### Create profile
+POST {{baseUrl}}/api/profiles
+Content-Type: application/json
+
+{
+  "name": "Asha Rao",
+  "email": "asha@example.test",
+  "bio": "Teaches Java to beginners",
+  "tags": ["java"]
+}
+
+### Create listing (replace ownerId with the created profile ID)
+POST {{baseUrl}}/api/listings
+Content-Type: application/json
+
+{
+  "title": "Java collections practice",
+  "description": "Beginner exercises on lists and maps",
+  "tags": ["collections"],
+  "ownerId": 1
+}
+
+### List profiles
+GET {{baseUrl}}/api/profiles
+
+### Find profile by tag (mixed case)
+GET {{baseUrl}}/api/profiles/search?tag=JAVA
+
+### List listings
+GET {{baseUrl}}/api/listings
+
+### Find listing by tag
+GET {{baseUrl}}/api/listings/search?tag=COLLECTIONS
+
+### Find listings by owner
+GET {{baseUrl}}/api/listings/by-owner/1
+
+### Patch profile (replace 1 with the created ID)
+PATCH {{baseUrl}}/api/profiles/1
+Content-Type: application/json
+
+{
+  "bio": "Java tutoring for beginners and early learners"
+}
+
+### Patch listing
+PATCH {{baseUrl}}/api/listings/1
+Content-Type: application/json
+
+{
+  "description": "Beginner practice with lists and maps"
+}
+
+### Search for a tag with no matches
+GET {{baseUrl}}/api/listings/search?tag=unused-tag
+### Replace profile (replace 1 with the created ID)
+PUT {{baseUrl}}/api/profiles/1
+Content-Type: application/json
+
+{
+  "name": "Asha Rao",
+  "email": "asha@example.test",
+  "bio": "Teaches Java to beginners",
+  "tags": ["java"]
+}
+
+### Replace listing (replace 1 with the created listing ID)
+PUT {{baseUrl}}/api/listings/1
+Content-Type: application/json
+
+{
+  "title": "Java collections practice",
+  "description": "Beginner exercises on lists and maps",
+  "tags": ["collections"],
+  "ownerId": 1
+}
+
+### Profile not found (expect 404)
+GET {{baseUrl}}/api/profiles/999999
+
+### Listing not found (expect 404)
+GET {{baseUrl}}/api/listings/999999
+
+### Duplicate email (expect 409)
+POST {{baseUrl}}/api/profiles
+Content-Type: application/json
+
+{
+  "name": "Duplicate Asha",
+  "email": "ASHA@example.test",
+  "bio": "Duplicate email check",
+  "tags": ["java"]
+}
+
+### Invalid profile (expect 400)
+POST {{baseUrl}}/api/profiles
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "not-an-email",
+  "tags": ["java"]
+}
+
+### Unknown owner (expect 404)
+GET {{baseUrl}}/api/listings/by-owner/999999
+### Retrieve profile
+GET {{baseUrl}}/api/profiles/1
+
+### Retrieve listing
+GET {{baseUrl}}/api/listings/1
