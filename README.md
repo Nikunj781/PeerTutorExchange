@@ -49,6 +49,16 @@ Each resource has separate create, replace, patch, and response DTOs. The APIs r
 
 Tags are persisted as JPA element collections and searched by exact full tag, without case sensitivity. Each listing has a required many-to-one relationship to an existing tutor profile.
 
+## Verification results
+
+- `mvnw.cmd clean compile` compiled all 21 main source files successfully.
+- The application started and connected to PostgreSQL 15 at `localhost:5432` using the `peer_tutoring_exchange` database. Hibernate created the required tables.
+- The sample profile and listing were created and retrieved with their DTO fields.
+- Mixed-case tag search and listing lookup by owner returned the expected records; an unmatched tag returned `200 []`.
+- PUT and PATCH returned `200`. A PATCH with an explicit `null` left the existing value unchanged.
+- Invalid profile input returned `400`, duplicate email returned `409`, and missing profile or owner returned `404`.
+- Persistence after stopping and restarting the application has not yet been verified.
+
 ## Request checklist
 
-The `requests.http` file contains sample requests. Verify create, list, retrieve, replace, patch, mixed-case tag search, no-result search, invalid input, missing IDs, duplicate profile email, listings by a valid owner, listings by an unknown owner, and persistence after restarting the application.
+The `requests.http` file contains the sample requests used for the checks above. After restarting the application, retrieve the sample profile and listing again to finish the persistence check.
