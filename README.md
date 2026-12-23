@@ -14,7 +14,7 @@ Run the application:
 
 ## Endpoints
 
-### Tutor profiles
+### Tutor profile(s)
 
 | Method | Path | Request |
 | --- | --- | --- |
