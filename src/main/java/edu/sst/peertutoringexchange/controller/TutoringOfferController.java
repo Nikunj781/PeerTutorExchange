@@ -1,57 +1,12 @@
 package edu.sst.peertutoringexchange.controller;
-
-import java.util.List;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import edu.sst.peertutoringexchange.dto.listing.*;
+import org.springframework.http.*;import org.springframework.web.bind.annotation.*;import org.springframework.validation.annotation.Validated;import jakarta.validation.Valid;import jakarta.validation.constraints.*;
+import edu.sst.peertutoringexchange.dto.TutoringOfferPageResponse;import edu.sst.peertutoringexchange.dto.listing.*;import edu.sst.peertutoringexchange.validation.TrimmedLength;
 import edu.sst.peertutoringexchange.service.TutoringOfferService;
-import jakarta.validation.Valid;
-
-@RestController
-@RequestMapping("/api/listings")
-public class TutoringOfferController {
-    private final TutoringOfferService tutoringOfferService;
-
-    public TutoringOfferController(TutoringOfferService tutoringOfferService) {
-        this.tutoringOfferService = tutoringOfferService;
-    }
-
-    @PostMapping
-    public ResponseEntity<TutoringOfferResponse> create(@Valid @RequestBody TutoringOfferCreateRequest request) {
-        TutoringOfferResponse response = tutoringOfferService.create(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
-    }
-
-    @GetMapping
-    public ResponseEntity<List<TutoringOfferResponse>> findAll() {
-        return ResponseEntity.ok(tutoringOfferService.findAll());
-    }
-
-    @GetMapping("/{id}")
-    public ResponseEntity<TutoringOfferResponse> findById(@PathVariable Long id) {
-        return ResponseEntity.ok(tutoringOfferService.findById(id));
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<TutoringOfferResponse> replace(@PathVariable Long id,
-            @Valid @RequestBody TutoringOfferReplaceRequest request) {
-        return ResponseEntity.ok(tutoringOfferService.replace(id, request));
-    }
-
-    @PatchMapping("/{id}")
-    public ResponseEntity<TutoringOfferResponse> patch(@PathVariable Long id,
-            @Valid @RequestBody TutoringOfferPatchRequest request) {
-        return ResponseEntity.ok(tutoringOfferService.patch(id, request));
-    }
-
-    @GetMapping("/search")
-    public ResponseEntity<List<TutoringOfferResponse>> searchByTag(@RequestParam String tag) {
-        return ResponseEntity.ok(tutoringOfferService.searchByTag(tag));
-    }
-
-    @GetMapping("/by-owner/{ownerId}")
-    public ResponseEntity<List<TutoringOfferResponse>> findByOwnerId(@PathVariable Long ownerId) {
-        return ResponseEntity.ok(tutoringOfferService.findByOwnerId(ownerId));
-    }
-}
+@RestController @RequestMapping("/api/listings") @Validated public class TutoringOfferController {private final TutoringOfferService service;public TutoringOfferController(TutoringOfferService s){service=s;}
+@PostMapping public ResponseEntity<TutoringOfferResponse> create(@Valid @RequestBody TutoringOfferCreateRequest q){return ResponseEntity.status(HttpStatus.CREATED).body(service.create(q));}
+@GetMapping public ResponseEntity<TutoringOfferPageResponse> findAll(@RequestParam(defaultValue="0") @Min(0) int page,@RequestParam(defaultValue="10") @Min(1) @Max(100) int size){return ResponseEntity.ok(service.findAll(page,size));}
+@GetMapping("/{id}") public ResponseEntity<TutoringOfferResponse> findById(@PathVariable @Positive Long id){return ResponseEntity.ok(service.findById(id));}
+@PutMapping("/{id}") public ResponseEntity<TutoringOfferResponse> replace(@PathVariable @Positive Long id,@Valid @RequestBody TutoringOfferReplaceRequest q){return ResponseEntity.ok(service.replace(id,q));}
+@PatchMapping("/{id}") public ResponseEntity<TutoringOfferResponse> patch(@PathVariable @Positive Long id,@Valid @RequestBody TutoringOfferPatchRequest q){return ResponseEntity.ok(service.patch(id,q));}
+@GetMapping("/search") public ResponseEntity<TutoringOfferPageResponse> searchByTag(@RequestParam @NotBlank @TrimmedLength(min=1,max=40,message="Tag must be 1 to 40 characters after trimming") String tag,@RequestParam(defaultValue="0") @Min(0) int page,@RequestParam(defaultValue="10") @Min(1) @Max(100) int size){return ResponseEntity.ok(service.searchByTag(tag,page,size));}
+@GetMapping("/by-owner/{ownerId}") public ResponseEntity<TutoringOfferPageResponse> findByOwnerId(@PathVariable @Positive Long ownerId,@RequestParam(defaultValue="0") @Min(0) int page,@RequestParam(defaultValue="10") @Min(1) @Max(100) int size){return ResponseEntity.ok(service.findByOwnerId(ownerId,page,size));}}

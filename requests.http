@@ -23,19 +23,19 @@ Content-Type: application/json
 }
 
 ### List profiles
-GET {{baseUrl}}/api/profiles
+GET {{baseUrl}}/api/profiles?page=0&size=10
 
 ### Find profile by tag (mixed case)
-GET {{baseUrl}}/api/profiles/search?tag=JAVA
+GET {{baseUrl}}/api/profiles/search?tag=JAVA&page=0&size=10
 
 ### List listings
-GET {{baseUrl}}/api/listings
+GET {{baseUrl}}/api/listings?page=0&size=10
 
 ### Find listing by tag
-GET {{baseUrl}}/api/listings/search?tag=COLLECTIONS
+GET {{baseUrl}}/api/listings/search?tag=COLLECTIONS&page=0&size=10
 
 ### Find listings by owner
-GET {{baseUrl}}/api/listings/by-owner/1
+GET {{baseUrl}}/api/listings/by-owner/1?page=0&size=10
 
 ### Patch profile (replace 1 with the created ID)
 PATCH {{baseUrl}}/api/profiles/1
@@ -111,3 +111,34 @@ GET {{baseUrl}}/api/profiles/1
 
 ### Retrieve listing
 GET {{baseUrl}}/api/listings/1
+
+### Empty page and out-of-range page (expect 200, empty content)
+GET {{baseUrl}}/api/profiles?page=999&size=10
+
+### Reject invalid pagination (expect 400)
+GET {{baseUrl}}/api/listings?page=-1&size=101
+
+### Empty PATCH is a valid no-op
+PATCH {{baseUrl}}/api/profiles/1
+Content-Type: application/json
+
+{}
+
+### Explicit null in PATCH is invalid (expect 400; no update)
+PATCH {{baseUrl}}/api/profiles/1
+Content-Type: application/json
+
+{
+  "name": null
+}
+
+### Invalid PATCH details are rejected (expect 400; no update)
+PATCH {{baseUrl}}/api/listings/1
+Content-Type: application/json
+
+{
+  "title": " "
+}
+
+### Non-positive ID is invalid (expect 400)
+GET {{baseUrl}}/api/profiles/0
